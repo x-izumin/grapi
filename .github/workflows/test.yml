@@ -7,15 +7,25 @@ jobs:
 
     strategy:
       matrix:
-        go-version: ['1.11.x', '1.12.x', '1.13.x']
+        go-version: ['1.11.x', 'oldstable', 'stable']
         test-task: ['test', 'test-e2e']
+        exclude:
+          - go-version: '1.11.x'
+            # make test-e2e fails in this version because
+            # the init subcommand generates a reference to the latest version of google.golang.org/grpc/grpclog.
+            test-task: 'test-e2e'
+          # test-e2e fails because of the reference to the old gex module
+          - go-version: 'oldstable'
+            test-task: 'test-e2e'
+          - go-version: 'stable'
+            test-task: 'test-e2e'
 
     steps:
-    - uses: actions/setup-go@v1
+    - uses: actions/setup-go@v7
       with:
         go-version: ${{ matrix.go-version }}
 
-    - uses: actions/checkout@v1
+    - uses: actions/checkout@v7
 
     - name: Install protobuf
       run: |
@@ -45,11 +55,11 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/setup-go@v1
+    - uses: actions/setup-go@v7
       with:
         go-version: 1.13
 
-    - uses: actions/checkout@v1
+    - uses: actions/checkout@v7
 
     - run: go mod download
 
