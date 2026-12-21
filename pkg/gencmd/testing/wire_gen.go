@@ -6,10 +6,10 @@
 package testing
 
 import (
+	"github.com/rakyll/statik/fs"
 	"github.com/x-izumin/grapi/pkg/cli"
 	"github.com/x-izumin/grapi/pkg/gencmd"
 	"github.com/x-izumin/grapi/pkg/grapicmd"
-	"github.com/rakyll/statik/fs"
 )
 
 // Injectors from wire.go:
