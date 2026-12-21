@@ -136,6 +136,11 @@ func (u *initializeProjectUsecase) InstallDeps(rootDir string, cfg InitConfig) e
 		if err != nil {
 			return errors.WithStack(err)
 		}
+		// Necessary in Go 1.16+ to have go.sum up-to-date.
+		err = invoke("go", "mod", "tidy")
+		if err != nil {
+			return errors.WithStack(err)
+		}
 	}
 
 	u.gexCfg.WorkingDir = rootDir
