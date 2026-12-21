@@ -7,13 +7,13 @@ package di
 
 import (
 	"github.com/izumin5210/clig/pkg/clib"
+	"github.com/rakyll/statik/fs"
 	"github.com/x-izumin/gex/pkg/tool"
 	"github.com/x-izumin/grapi/pkg/cli"
 	"github.com/x-izumin/grapi/pkg/grapicmd"
 	"github.com/x-izumin/grapi/pkg/grapicmd/internal/module"
 	"github.com/x-izumin/grapi/pkg/grapicmd/internal/usecase"
 	"github.com/x-izumin/grapi/pkg/protoc"
-	"github.com/rakyll/statik/fs"
 )
 
 // Injectors from wire.go:
