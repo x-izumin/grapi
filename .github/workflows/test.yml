@@ -7,8 +7,13 @@ jobs:
 
     strategy:
       matrix:
-        go-version: ['1.11.x', '1.12.x', '1.13.x']
+        go-version: ['1.11.x', 'oldstable', 'stable']
         test-task: ['test', 'test-e2e']
+        exclude:
+          - go-version: '1.11.x'
+            # make test-e2e fails in this version because
+            # the init subcommand generates a reference to the latest version of google.golang.org/grpc/grpclog.
+            test-task: 'test-e2e'
 
     steps:
     - uses: actions/setup-go@v7
