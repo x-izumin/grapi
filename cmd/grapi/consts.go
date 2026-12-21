@@ -2,7 +2,7 @@ package main
 
 const (
 	name    = "grapi"
-	version = "v0.8.0"
+	version = "v0.8.1"
 )
 
 var (
