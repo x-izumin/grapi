@@ -28,8 +28,8 @@ Nothing other than those has been changed.
 <summary>:memo: How to migrate</summary>
 
 1. Get the new versions from the new repositories
-    - `go get -u github.com/x-izumin/gex@v0.7.0`
-    - `go get -u github.com/x-izumin/grapi@v0.6.0`
+    - `go get -u github.com/x-izumin/gex@v0.7.1`
+    - `go get -u github.com/x-izumin/grapi@v0.8.1`
 2. Replace every occurrence of `izumin5210/gex` or `izumin5210/grapi` with `x-izumin/gex` or `x-izumin/grapi` in your codebase.
     - `gsed -i -e 's|izumin5210/gex|x-izumin/gex|g;s|izumin5210/grapi|x-izumin/grapi|g' $(find . -type f -name '*.go')`
 3. Tidy up
